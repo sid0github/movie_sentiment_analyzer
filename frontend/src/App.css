@@ -1,0 +1,224 @@
+/* Custom CSS for the Sentiment Analyzer App */
+
+body {
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FDF5E6; /* Light beige background */
+  color: #36454F; /* Dark charcoal gray for all text */
+  overflow-y: auto; 
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.main-card {
+  width: 100%;
+  max-width: 640px;
+  background-color: #EBEBD8; /* Lighter off-white container */
+  border-radius: 1rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Softer shadow */
+  padding: 2.5rem;
+  transition: none;
+  border: 1px solid #DCDCDC; /* Lighter border */
+  
+  /* Centering the content */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.main-card:hover {
+  transform: none;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  background: none; 
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #36454F; /* Solid dark color */
+}
+
+@media (max-width: 640px) {
+  .app-title {
+    font-size: 2rem;
+  }
+}
+
+.app-subtitle {
+  color: #555555;
+  margin-bottom: 2rem;
+  max-width: 24rem;
+}
+
+.input-area {
+  width: 100%; /* Take full width of parent */
+  max-width: 500px; /* Optional: set a max-width for aesthetic purposes */
+  height: 10rem;
+  background-color: #FFFFFF; /* Pure white input box */
+  color: #36454F;
+  border: 2px solid #DCDCDC; 
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  resize: none;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.input-area:focus {
+  outline: none;
+  border-color: #8C8C7C; /* A subtle, earthy focus color */
+  box-shadow: 0 0 0 3px rgba(140, 140, 124, 0.3);
+}
+
+.analyze-button {
+  width: 100%;
+  max-width: 500px; /* Aligned with input area */
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  background: #8C8C7C; /* Muted green/brown for the button */
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.analyze-button:hover {
+  background: #7A7A6A; /* Slightly darker on hover */
+}
+
+.analyze-button:active {
+  transform: scale(0.98);
+}
+
+.analyze-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-message {
+  background-color: rgba(255, 99, 71, 0.1);
+  border: 1px solid #ff6347;
+  color: #ff6347;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.result-card {
+  background-color: #FFFFFF; /* Pure white result card */
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  color: #36454F;
+  /* Simple fade-in animation for professionalism */
+  animation: fadeIn 0.5s ease-in-out;
+  width: 100%;
+  max-width: 500px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #36454F;
+}
+
+.sentiment-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: #F5F5F5; /* Light gray background */
+  border-radius: 0.75rem;
+}
+
+.sentiment-label {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #36454F;
+}
+
+.sentiment-result-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sentiment-result {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.sentiment-positive {
+  color: #2F855A; /* Darker, more professional green */
+}
+
+.sentiment-negative {
+  color: #C53030; /* Darker, more professional red */
+}
+
+.sentiment-neutral {
+  color: #D69E2E;
+}
+
+.original-text {
+  font-size: 0.875rem;
+  color: #555555;
+  margin-top: 1rem;
+}
+
+.original-text-label {
+  font-weight: 600;
+  color: #36454F;
+}
